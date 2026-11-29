@@ -101,6 +101,7 @@ export class ReviewsComponent implements OnInit{
       this.reviewService.createReview(this.review!).pipe(
         catchError(err => {
           console.error('Ошибка при создании отзыва',err);
+          alert(err.message)
           return of(null);
         })
       ).subscribe(response => {

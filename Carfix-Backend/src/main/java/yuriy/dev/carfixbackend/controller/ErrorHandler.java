@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import yuriy.dev.carfixbackend.dto.response.ApiResponseDto;
 import yuriy.dev.carfixbackend.exception.ExistsByUsernameException;
+import yuriy.dev.carfixbackend.exception.ReviewLimitExceededException;
 
 
 @RestControllerAdvice
@@ -15,13 +16,13 @@ import yuriy.dev.carfixbackend.exception.ExistsByUsernameException;
 public class ErrorHandler {
 
     @ExceptionHandler
-    public ResponseEntity<ApiResponseDto<Object>> handleExistsByUsernameException(ExistsByUsernameException e){
+    public ResponseEntity<ApiResponseDto<Object>> handleExistsByUsernameException(ExistsByUsernameException e) {
         log.error(e.getMessage());
         return ResponseEntity.ok(ApiResponseDto.builder().message(e.getMessage()).build());
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiResponseDto<Object>> handleMethodArgumentNotValidException(MethodArgumentNotValidException e){
+    @ExceptionHandler({MethodArgumentNotValidException.class, ReviewLimitExceededException.class})
+    public ResponseEntity<ApiResponseDto<Object>> handleMethodArgumentNotValidException(Exception e) {
         log.error(e.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponseDto.builder().message(e.getMessage()).build());
     }

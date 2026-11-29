@@ -127,7 +127,7 @@ export class RegistrationForServiceComponent implements OnInit {
           this.current -= 1;
         }else{
           this.order.userDto = this.personalData.getUserData()!;
-          this.personalData.updateUserData();
+          // this.personalData.updateUserData();
         }
         break;
       }
