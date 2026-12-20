@@ -4,15 +4,16 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class SeleniumCreateOrderTest {
@@ -70,12 +71,12 @@ public class SeleniumCreateOrderTest {
                     By.xpath("//select[@id='service']/following-sibling::input[contains(@class,'choices__input--cloned')]")));
 
             input.sendKeys(Keys.ENTER, Keys.ENTER, Keys.ENTER, Keys.ENTER, Keys.ENTER, Keys.ENTER, Keys.ENTER);
-            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
             WebElement inputt = wait.until(ExpectedConditions.elementToBeClickable(
                     By.cssSelector("input[formcontrolname='date']")));
 
-            String date = "12.16.2026";
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM.dd.yyyy");
+            String date = LocalDate.now().plusDays(1).format(dtf);
 
             inputt.click();
             inputt.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE); // на Mac: Keys.COMMAND
