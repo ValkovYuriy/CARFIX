@@ -1,0 +1,49 @@
+
+<main class="my-5">
+  <div class="container">
+    <nz-steps [nzCurrent]="current" (nzIndexChange)="onIndexChange($event)">
+      <nz-step nzTitle="Личные данные"  nzIcon="user"></nz-step>
+      <nz-step nzTitle="Данные автомобиля"  nzIcon="car"></nz-step>
+      <nz-step nzTitle="Оформление"  nzIcon="check-circle"></nz-step>
+    </nz-steps>
+
+    <div id="fullContent" class="steps-content">
+      @switch (current) {
+        @case (0) {
+          <div class="w-100">
+            <app-personal-data></app-personal-data>
+          </div>
+        }
+        @case (1) {
+          <div class="w-100">
+            <app-car-data></app-car-data>
+          </div>
+        }
+        @case (2){
+          <div class="w-100">
+            <app-service-data></app-service-data>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="d-flex steps-action">
+      @if (current > 0) {
+        <button nzSize="large" nz-button nzType="default" class="custom-btn back-btn" (click)="pre()">
+          <span>Назад</span>
+        </button>
+      }
+      @if (current < 2) {
+        <button nzSize="large" nz-button nzType="default" class="custom-btn next-btn" (click)="next()">
+          <span>Далее</span>
+        </button>
+      }
+      @if (current === 2) {
+        <button nzSize="large" nz-button nzType="primary" class="custom-btn submit-btn" (click)="done()">
+          <span>Отправить</span>
+        </button>
+      }
+      <button nz-button nzSize="large" routerLink="/"  class="custom-btn home-btn">Вернуться на главную</button>
+    </div>
+  </div>
+</main>

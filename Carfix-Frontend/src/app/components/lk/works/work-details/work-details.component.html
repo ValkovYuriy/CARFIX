@@ -1,0 +1,75 @@
+<div class="modal-header">
+  @if (isEditMode) {
+    <h5 class="modal-title" id="editServiceModalLabel">Редактирование услуги</h5>
+  } @else if (!isEditMode) {
+    <h5 class="modal-title" id="addServiceModalLabel">Добавление услуги</h5>
+  }
+</div>
+@if (work) {
+  <div class="modal-body">
+    <form [formGroup]="editWork" id="editServiceForm">
+      <div class="form-group">
+        <label for="serviceName">Название услуги</label>
+        <input type="text" class="form-control" id="serviceName" formControlName="name" required>
+        @if (editWork.get('name')?.invalid && editWork.get('name')?.touched){
+          <div class="invalid-feedback">
+            Укажите название услуги
+          </div>
+        }
+      </div>
+      <div class="form-group">
+        <label for="serviceDescription">Описание</label>
+        <textarea class="form-control" id="serviceDescription" formControlName="description" rows="3"
+                  required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="servicePrice">Цена</label>
+        <input type="number" class="form-control" id="servicePrice" formControlName="workPrice" step="1" min="0"
+               required>
+        @if (editWork.get('workPrice')?.invalid && editWork.get('workPrice')?.touched){
+          <div class="invalid-feedback">
+            Укажите цену услуги
+          </div>
+        }
+      </div>
+      <div class="mb-3 d-flex justify-content-center">
+        <div class="form-group">
+          <label>Картинка</label>
+          <div
+            class="drop-zone"
+            [class.drop-zone--active]="isDragging"
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onDrop($event)"
+            (click)="fileInput.click()">
+
+            <span>Перетащите картинку сюда или нажмите, чтобы выбрать</span>
+
+            <input
+              #fileInput
+              type="file"
+              accept="image/*"
+              hidden
+              (change)="onFileSelected($event)">
+          </div>
+
+          @if (work.imageBase64) {
+          <div class="mt-2">
+            <img [src]="'data:image/*;base64,' + work!.imageBase64"
+                 alt="Предпросмотр"
+                 style="max-width: 200px; max-height: 200px; border: 1px solid #ddd; border-radius: 4px;">
+            <button type="button" class="btn btn-sm btn-outline-danger mt-1"
+                    (click)="clearImage()">Удалить</button>
+          </div>
+          }
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button (click)="bsModalRef.hide()" type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть</button>
+    <button (click)="saveEditedWork(work.id)" type="submit" class="btn btn-primary">Сохранить изменения</button>
+  </div>
+}
+
+

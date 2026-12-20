@@ -1,0 +1,67 @@
+/*.steps-content {*/
+/*  margin-top: 16px;*/
+/*  border: 1px dashed #e9e9e9;*/
+/*  border-radius: 6px;*/
+/*  background-color: #fafafa;*/
+/*  min-height: 200px;*/
+/*  text-align: center;*/
+/*  padding-top: 80px;*/
+/*}*/
+.steps-content {
+  margin-top: 16px;
+  border: 1px dashed #e9e9e9;
+  border-radius: 6px;
+  background-color: #c5c5c1;
+  /* Убираем фиксированную минимальную высоту */
+  min-height: auto;
+
+  /* Добавляем padding для внутреннего содержимого */
+  padding: 24px; /* Верхний и нижний padding для отступов */
+
+  /* Центрируем заголовок */
+  text-align: left;
+
+  /* Для адаптивности форм */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+.steps-content h4 {
+  text-align: center; /* Выравниваем текст по центру */
+  margin-bottom: 24px; /* Отступ между заголовком и формой */
+}
+
+/* Стили для формы */
+.steps-content form {
+  width: 100%; /* Форма занимает всю ширину контейнера */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Стили для полей ввода */
+.steps-content input[type="text"],
+.steps-content input[type="email"] {
+  width: 100%; /* Каждое поле занимает всю ширину родительского элемента */
+  margin-bottom: 16px; /* Отступ между полями */
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Стили для меток (labels) */
+.steps-content label {
+  font-size: 18px;
+  margin-right: 16px; /* Отступ между меткой и полем ввода */
+}
+
+.steps-action {
+  margin-top: 24px;
+}
+
+button {
+  margin-right: 8px;
+}
+
+
