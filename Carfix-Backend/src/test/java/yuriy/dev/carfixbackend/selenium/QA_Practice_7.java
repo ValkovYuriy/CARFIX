@@ -15,13 +15,6 @@ public class QA_Practice_7 {
         String text = "//*[@id=\"text\"]";
         driv.findElement(By.xpath(text))
                 .sendKeys("Java", Keys.ENTER);
-/*
-        String shit = "//*[@id=\"DistributionSplashscreenWhiteChromeRadiobox__svac51bhzv5seoenf2c6-Vd2xhBb\"]/div/div/div[2]/div/div/div/div";
-        WebElement dialog = driv.findElement(By.xpath(shit));
-        Wait<WebDriver> wait = new WebDriverWait(driv, Duration.ofSeconds(2));
-        wait.until(d -> dialog.isDisplayed());
-        dialog.sendKeys(Keys.ESCAPE);
-*/
         Thread.sleep(Duration.ofSeconds(2));
         driv.findElement(By.xpath("/html/body/main/div[2]/div/div/div[2]/div/div/div"))
                 .sendKeys(Keys.ESCAPE);
