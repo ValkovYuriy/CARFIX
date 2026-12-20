@@ -1,4 +1,16 @@
 $kind: collection
 variables:
-  base: ""
+  base: http://localhost:8080
   token_: ""
+  admin_token: ""
+  expired_token: ""
+  user_id: ""
+  victim_user_id: 6f2293c6-c6d5-4f6b-98ae-04be1c41cb10
+  order_id: ""
+  car_id: ""
+  work_id: ""
+  model_id: ""
+  mark_id: ""
+  gov_number: ""
+  vin_number: ""
+  big_image_base64: ""

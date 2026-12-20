@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{base}}/actuator/metrics/http.server.requests"
+method: GET
+order: 1200

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{base}}/api/works/00000000-0000-0000-0000-000000000000"
+method: GET
+order: 1100

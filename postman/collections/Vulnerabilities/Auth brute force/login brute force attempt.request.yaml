@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "admin@mail.ru",
+      "password": "wrong-password"
+    }
+order: 1000

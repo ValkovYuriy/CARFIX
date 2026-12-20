@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base}}/api/reviews"
+method: GET
+headers:
+  Origin: http://evil.example
+order: 1100

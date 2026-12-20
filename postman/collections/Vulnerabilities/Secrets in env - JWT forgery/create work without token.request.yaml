@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base}}/api/works"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "pwn",
+      "description": "pwn",
+      "workPrice": 1,
+      "imageBase64": null
+    }
+order: 900

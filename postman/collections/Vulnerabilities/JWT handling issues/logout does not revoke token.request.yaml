@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base}}/logout"
+method: POST
+headers:
+  Authorization: Bearer {{token_}}
+order: 1200

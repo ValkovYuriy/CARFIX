@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base}}/api/cars/{{car_id}}"
+method: PUT
+headers:
+  Authorization: Bearer {{token_}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "govNumber": "X000XX77",
+      "vinNumber": "HACKEDVIN0000001"
+    }
+order: 1100

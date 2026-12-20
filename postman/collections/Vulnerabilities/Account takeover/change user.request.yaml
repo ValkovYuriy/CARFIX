@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{base}}/api/users/0dee0256-4311-4c64-8863-c22a5da8d2e5"
+method: PATCH
+headers:
+  Authorization: Bearer {{token_}}
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": null,\r
+
+    \    \"username\": \"\",\r
+
+    \    \"password\": null,\r
+
+    \    \"phoneNumber\": \"\",\r
+
+    \    \"firstName\": \"\",\r
+
+    \    \"lastName\": \"\",\r
+
+    \    \"role\": null\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.collectionVariables.set("token_", pm.response.json().data);
+    language: text/javascript
+order: 1000

@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base}}/api/auth/login"
+method: OPTIONS
+headers:
+  Origin: http://evil.example
+  Access-Control-Request-Method: POST
+  Access-Control-Request-Headers: authorization,content-type
+order: 1000

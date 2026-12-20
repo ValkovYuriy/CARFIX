@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "attacker@mail.ru",
+      "password": "Passw0rd!",
+      "phoneNumber": "1234567890",
+      "firstName": "Att",
+      "lastName": "Acker"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.collectionVariables.set("token_", pm.response.json().token);
+    language: text/javascript
+order: 10

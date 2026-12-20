@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base}}/api/users/{{user_id}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{token_}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": null,
+      "firstName": null,
+      "lastName": null,
+      "phoneNumber": null
+    }
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{base}}/api/orders?timezoneOffset=0"
+method: POST
+headers:
+  Authorization: Bearer {{token_}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "orderDate": "2026-12-21T10:00:00",
+      "status": "ACCEPTED",
+      "description": "price check",
+      "carDto": {
+        "govNumber": "{{gov_number}}",
+        "vinNumber": "{{vin_number}}"
+      },
+      "works": [
+        {
+          "id": "{{work_id}}",
+          "workPrice": -99999
+        }
+      ]
+    }
+order: 1300

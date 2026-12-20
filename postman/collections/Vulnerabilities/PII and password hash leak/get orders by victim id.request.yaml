@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base}}/api/orders?userId={{victim_user_id}}"
+method: GET
+headers:
+  Authorization: Bearer {{token_}}
+order: 1200

@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base}}/api/orders/{{order_id}}"
+method: PUT
+headers:
+  Authorization: Bearer {{token_}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "orderDate": "2026-12-21T10:00:00",
+      "price": 1,
+      "status": "REJECTED",
+      "description": "x"
+    }
+order: 1500

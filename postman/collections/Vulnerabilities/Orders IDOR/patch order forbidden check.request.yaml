@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base}}/api/orders/{{order_id}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{token_}}
+  Content-Type: application/json
+body:
+  type: json
+  content: '"REJECTED"'
+order: 1400

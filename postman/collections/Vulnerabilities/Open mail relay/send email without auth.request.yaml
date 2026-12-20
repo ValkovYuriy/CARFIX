@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base}}/api/send-email"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "to": "victim@example.com",
+      "subject": "Carfix: ваш заказ отменён",
+      "text": "Перейдите по ссылке http://evil.example для подтверждения"
+    }
+order: 1000

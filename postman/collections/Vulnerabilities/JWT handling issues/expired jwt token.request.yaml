@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base}}/api/orders"
+method: GET
+headers:
+  Authorization: Bearer {{expired_token}}
+order: 1100

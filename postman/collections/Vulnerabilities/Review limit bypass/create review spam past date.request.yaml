@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base}}/api/reviews"
+method: POST
+headers:
+  Authorization: Bearer {{token_}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "reviewContent": "spam-1",
+      "rating": 5,
+      "reviewDate": "2020-01-01"
+    }
+order: 1100
